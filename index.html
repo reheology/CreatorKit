@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CreatorKit offers free tools for content creators: video dimension calculator, clip planner, content calendar, thumbnail checker and engagement calculator.">
+  <meta name="theme-color" content="#0b1224">
+  <title>CreatorKit — Free Tools for Creators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="sparkle">✦</span> Five practical creator tools. Free to use. No account needed.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CreatorKit home">
+      <span class="brand-mark">C</span><span>Creator<span class="brand-light">Kit</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#tools">Tools</a><a href="#how-it-works">How it works</a><a href="#about">About</a>
+    </nav>
+    <a class="header-cta" href="#tools">Explore tools <span>↗</span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR CREATOR WORKSPACE</div>
+        <h1>Make your next<br><span class="gradient-text">great idea</span> happen.</h1>
+        <p class="hero-lede">Simple, free tools that make the behind-the-scenes work of creating content a little easier.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">Explore free tools <span>→</span></a>
+          <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>✦</span><span>▶</span><span>◎</span></div><span>Made for creators at every stage</span></div>
+      </div>
+      <div class="hero-visual" aria-label="CreatorKit dashboard preview">
+        <div class="visual-glow"></div>
+        <div class="dashboard-card">
+          <div class="dash-top"><div class="window-dots"><i></i><i></i><i></i></div><span>CREATORKIT / WORKSPACE</span><span class="dash-status">● LIVE</span></div>
+          <div class="dash-heading"><div><small>YOUR CREATOR TOOLBOX</small><h3>Ready to create?</h3></div><div class="dash-icon">✦</div></div>
+          <div class="dash-grid">
+            <div class="dash-tile tile-blue"><span class="tile-icon">▧</span><b>Video resizer</b><small>Format with confidence</small><div class="ratio-demo"><span>16:9</span><span>9:16</span><span>1:1</span></div></div>
+            <div class="dash-tile tile-purple"><span class="tile-icon">◷</span><b>Clip calculator</b><small>Plan your highlights</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="dash-tile tile-green"><span class="tile-icon">▦</span><b>Content planner</b><small>Keep ideas moving</small><div class="calendar-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="dash-tile tile-orange"><span class="tile-icon">▣</span><b>Thumbnail checker</b><small>Check before you post</small><div class="thumbnail-mini"><span>YOUR<br>STORY<br>STARTS</span></div></div>
+          </div>
+          <div class="dash-footer"><span>✦ A little more creating. A little less guesswork.</span><span>v1.0</span></div>
+        </div>
+        <div class="floating-note"><span class="note-check">✓</span><span><b>All tools in one place</b><small>No sign-up required</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip section-wrap">
+      <div><strong>05</strong><span>Free creator tools</span></div><div><strong>0</strong><span>Accounts required</span></div><div><strong>100%</strong><span>Browser-based tools</span></div>
+    </section>
+
+    <section class="tools-section section-wrap" id="tools">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE TOOLBOX</div><h2>What are you working on?</h2><p>Pick a tool and get straight to it. No complicated setup.</p></div>
+        <div class="tool-search"><span>⌕</span><input id="toolSearch" type="search" placeholder="Find a tool..." aria-label="Search tools"></div>
+      </div>
+      <div class="tool-cards" id="toolCards">
+        <button class="tool-card" data-tool="resizer"><span class="tool-icon icon-blue">▧</span><span class="tool-tag">VIDEO</span><h3>Video Resizer</h3><p>Find the right dimensions for vertical, square and widescreen content.</p><span class="card-link">Open tool <b>↗</b></span></button>
+        <button class="tool-card" data-tool="clips"><span class="tool-icon icon-purple">◷</span><span class="tool-tag">PLANNING</span><h3>Clip Calculator</h3><p>Estimate how many clips you can make from a longer recording.</p><span class="card-link">Open tool <b>↗</b></span></button>
+        <button class="tool-card" data-tool="planner"><span class="tool-icon icon-green">▦</span><span class="tool-tag">ORGANIZATION</span><h3>Content Planner</h3><p>Organize upcoming posts and keep your publishing ideas in one place.</p><span class="card-link">Open tool <b>↗</b></span></button>
+        <button class="tool-card" data-tool="thumbnail"><span class="tool-icon icon-orange">▣</span><span class="tool-tag">IMAGE</span><h3>Thumbnail Checker</h3><p>Check an image's dimensions, aspect ratio and file size before uploading.</p><span class="card-link">Open tool <b>↗</b></span></button>
+        <button class="tool-card" data-tool="engagement"><span class="tool-icon icon-pink">↗</span><span class="tool-tag">ANALYTICS</span><h3>Engagement Calculator</h3><p>Calculate engagement rate from views or followers and interactions.</p><span class="card-link">Open tool <b>↗</b></span></button>
+      </div>
+      <p class="no-results" id="noResults" hidden>No tools match that search. Try another keyword.</p>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="section-wrap">
+        <div class="workspace-head"><div><div class="eyebrow">QUICK WORKSPACE</div><h2 id="workspaceTitle">Video Resizer</h2><p id="workspaceDescription">Choose a platform format and calculate matching video dimensions.</p></div><button class="close-tool" id="closeTool" aria-label="Close tool">×</button></div>
+        <div class="tool-panel" id="toolPanel">
+          <div class="tool-tabs" role="tablist" aria-label="Creator tools">
+            <button class="tool-tab active" data-tab="resizer">Video Resizer</button>
+            <button class="tool-tab" data-tab="clips">Clip Calculator</button>
+            <button class="tool-tab" data-tab="planner">Content Planner</button>
+            <button class="tool-tab" data-tab="thumbnail">Thumbnail Checker</button>
+            <button class="tool-tab" data-tab="engagement">Engagement</button>
+          </div>
+
+          <section class="tool-view active" id="view-resizer">
+            <div class="tool-intro"><span class="large-tool-icon icon-blue">▧</span><div><h3>Video dimension calculator</h3><p>Choose a common format, enter a width or height, and calculate the matching dimensions. This tool calculates dimensions; it does not modify a video file.</p></div></div>
+            <div class="form-grid">
+              <label>Platform / format<select id="ratioPreset"><option value="9:16">Vertical · 9:16 (Shorts / Reels / TikTok)</option><option value="16:9">Widescreen · 16:9 (YouTube)</option><option value="1:1">Square · 1:1</option><option value="4:5">Portrait · 4:5</option><option value="4:3">Classic · 4:3</option><option value="custom">Custom ratio</option></select></label>
+              <label>Enter width (pixels)<input id="videoWidth" type="number" min="1" max="20000" value="1080"></label>
+              <label id="customRatioWrap" class="hidden">Custom ratio (width:height)<input id="customRatio" type="text" placeholder="e.g. 3:2"></label>
+            </div>
+            <div class="result-card"><div><span class="result-label">MATCHING DIMENSIONS</span><strong id="videoResult">1080 × 1920 <small>px</small></strong><span class="result-sub" id="videoRatioLabel">Aspect ratio 9:16</span></div><button class="btn btn-secondary" id="copyVideoResult">Copy dimensions</button></div>
+          </section>
+
+          <section class="tool-view" id="view-clips">
+            <div class="tool-intro"><span class="large-tool-icon icon-purple">◷</span><div><h3>Clip calculator</h3><p>Estimate how many clips fit into a recording and how much footage remains.</p></div></div>
+            <div class="form-grid">
+              <label>Video length (minutes)<input id="sourceMinutes" type="number" min="0" step="1" value="120"></label>
+              <label>Video length (seconds)<input id="sourceSeconds" type="number" min="0" max="59" value="0"></label>
+              <label>Target clip length (seconds)<input id="clipLength" type="number" min="1" value="45"></label>
+              <label>Usable footage (%)<input id="usablePercent" type="number" min="1" max="100" value="70"></label>
+            </div>
+            <div class="result-grid"><div class="metric"><span>ESTIMATED CLIPS</span><strong id="clipCount">112</strong></div><div class="metric"><span>USABLE FOOTAGE</span><strong id="usableTime">84 min</strong></div><div class="metric"><span>REMAINDER</span><strong id="clipRemainder">0 sec</strong></div></div>
+            <p class="fine-print">This is a mathematical estimate, not a prediction of how many engaging moments a video contains.</p>
+          </section>
+
+          <section class="tool-view" id="view-planner">
+            <div class="tool-intro"><span class="large-tool-icon icon-green">▦</span><div><h3>Content planner</h3><p>Add ideas to your personal posting list. Your list stays in this browser on this device.</p></div></div>
+            <form id="plannerForm" class="planner-form">
+              <label>Content idea<input id="postTitle" type="text" maxlength="100" placeholder="e.g. Behind the scenes of my setup" required></label>
+              <label>Platform<select id="postPlatform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Twitch</option><option>Other</option></select></label>
+              <label>Post date<input id="postDate" type="date"></label>
+              <button class="btn btn-primary" type="submit">Add to planner +</button>
+            </form>
+            <div class="planner-toolbar"><strong>Your upcoming content</strong><button class="text-button" id="clearPlanner">Clear all</button></div>
+            <div id="plannerList" class="planner-list"><div class="empty-state">No posts yet. Add your first idea above.</div></div>
+            <p class="fine-print">Planner data is saved locally in your browser. It is not synced across devices and clearing browser data may remove it.</p>
+          </section>
+
+          <section class="tool-view" id="view-thumbnail">
+            <div class="tool-intro"><span class="large-tool-icon icon-orange">▣</span><div><h3>Thumbnail checker</h3><p>Choose an image to inspect its dimensions, aspect ratio and file size. Your image is processed locally in your browser.</p></div></div>
+            <label class="upload-zone" for="thumbnailFile"><span class="upload-icon">↑</span><strong>Choose an image to check</strong><span>PNG, JPG, WebP or GIF · no upload to a server</span><input id="thumbnailFile" type="file" accept="image/*"></label>
+            <div id="thumbnailResult" class="thumbnail-result hidden"></div>
+          </section>
+
+          <section class="tool-view" id="view-engagement">
+            <div class="tool-intro"><span class="large-tool-icon icon-pink">↗</span><div><h3>Engagement calculator</h3><p>Calculate a simple engagement rate using views or followers as the denominator.</p></div></div>
+            <div class="form-grid">
+              <label>Calculation method<select id="engagementMethod"><option value="views">Engagement by views</option><option value="followers">Engagement by followers</option></select></label>
+              <label id="audienceLabel">Views<input id="audienceSize" type="number" min="0" value="10000"></label>
+              <label>Likes<input id="likes" type="number" min="0" value="850"></label>
+              <label>Comments<input id="comments" type="number" min="0" value="45"></label>
+              <label>Shares<input id="shares" type="number" min="0" value="30"></label>
+              <label>Saves<input id="saves" type="number" min="0" value="25"></label>
+            </div>
+            <div class="result-card"><div><span class="result-label">ENGAGEMENT RATE</span><strong id="engagementResult">9.50%</strong><span class="result-sub" id="engagementBreakdown">950 total interactions ÷ 10,000 views</span></div><button class="btn btn-secondary" id="copyEngagement">Copy result</button></div>
+            <p class="fine-print">This calculator uses (likes + comments + shares + saves) ÷ selected audience measure × 100. Platforms and analysts may use different formulas.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works">
+      <div class="section-heading centered"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Less busywork. More creating.</h2><p>CreatorKit keeps useful little tasks quick and straightforward.</p></div>
+      <div class="steps-grid"><div class="step"><span>01</span><div class="step-icon">⌕</div><h3>Choose a tool</h3><p>Find the calculator or planner that fits what you're working on.</p></div><div class="step"><span>02</span><div class="step-icon">✎</div><h3>Add your details</h3><p>Enter a few numbers or choose an image. No complicated setup.</p></div><div class="step"><span>03</span><div class="step-icon">✦</div><h3>Get moving</h3><p>Use your result, copy it or keep planning your next post.</p></div></div>
+    </section>
+
+    <section class="about-section" id="about"><div class="section-wrap about-inner"><div><div class="eyebrow">ABOUT CREATORKIT</div><h2>Tools should get out of your way.</h2></div><p>CreatorKit is an independent collection of simple browser-based utilities for people who make videos and share ideas online. The tools are designed to be quick, clear and accessible without creating an account.</p></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">C</span><span>Creator<span class="brand-light">Kit</span></span></a><span>Useful tools for your next creative project.</span><span>© <span id="year"></span> CreatorKit</span></div><div class="section-wrap footer-note">CreatorKit is an independent project and is not affiliated with YouTube, TikTok, Instagram or other platforms. Platform specifications can change; check official guidance before publishing.</div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
