@@ -1,38 +1,36 @@
-# CreatorKit
+# CreatorKit 2.0
 
-A responsive, static website containing five browser-based creator tools. Built with plain HTML, CSS and JavaScript. No build step, database, API key or paid service is required.
+A multi-page, browser-based creator workspace built with HTML, CSS and JavaScript. It can be hosted as a static site on Cloudflare Pages.
 
-## Included tools
-1. Video dimension calculator (calculates matching dimensions; it does not transcode video files).
-2. Clip calculator (estimates the number of clips from recording duration and usable footage percentage).
-3. Content planner (stores entries in the visitor's local browser storage).
-4. Thumbnail checker (reads an image locally in the browser; it does not upload it).
-5. Engagement calculator (calculates interactions divided by views or followers).
+## Included pages
+- `index.html` — dashboard homepage
+- `tools.html` — searchable tool directory
+- `planner.html` — local content planner
+- `analytics.html` — manual performance notes and engagement calculator link
+- `workspace.html` — local saved notes
+- `settings.html` — colour themes, fonts and text size
+- `about.html`, `privacy.html`, `contact.html` — supporting pages
+- `tools/` — individual pages for each available tool
+
+## Available tools
+1. Video Resizer: calculates dimensions; does not transcode video.
+2. Clip Calculator: estimates the number of complete clips from recording duration and usable footage percentage.
+3. Thumbnail Checker: reads a local image and shows its dimensions, ratio and size. It does not upload the image.
+4. Image Dimensions: reads local image dimensions and file size.
+5. Engagement Calculator: calculates interactions divided by views or followers.
 
 ## Run locally
-Open `index.html` in a modern browser. For best results, run a local static server, such as the Live Server extension in Visual Studio Code.
+Open `index.html` in a modern browser, or use a local static server such as VS Code Live Server. Clipboard access may require HTTPS or localhost.
 
-## Publish free with Cloudflare Pages
-1. Create a GitHub repository and upload `index.html`, `styles.css`, and `script.js`.
-2. Sign in to Cloudflare and open Workers & Pages.
-3. Choose **Create application** → **Pages** → **Connect to Git**.
-4. Select your repository.
-5. For a plain static site, leave the build command blank and set the build output directory to `/` (or the repository root, depending on the dashboard's current wording).
-6. Deploy. Cloudflare provides a `*.pages.dev` address at no cost on its free plan, subject to its current terms and limits.
-7. Future commits to the connected branch can trigger automatic deployments.
+## Deploy to Cloudflare Pages
+Connect the GitHub repository to Cloudflare Pages. For this static site, no build command is required and the output directory is the repository root. Commit changes to the connected branch to trigger deployments.
 
-You can also use Cloudflare Pages direct upload by uploading the site files through the dashboard. Git integration is more convenient for future updates.
-
-## Important before launch
-- Replace the sample brand name if needed and add a contact/privacy page if you later collect personal data or use advertising.
-- The content planner stores data only on the visitor's device. It does not sync between devices.
-- The video resizer is a dimension calculator, not a video conversion/export tool.
-- The thumbnail checker uses a local object URL and does not send the selected image to a server.
-- Verify all platform dimensions and policies against current official platform guidance.
-- Advertising is not enabled by default. Apply to an advertising provider only after reviewing its current eligibility, age, privacy, consent and content requirements. Do not add ad scripts until approved.
-- Use original content and avoid misleading claims. Traffic and advertising revenue are not guaranteed.
-
-## Files
-- `index.html` — page structure and content
-- `styles.css` — responsive visual design
-- `script.js` — tool calculations and interactions
+## Important limitations and launch checklist
+- Guest planner, workspace notes, manual analytics records and preferences use browser localStorage. They do not sync across devices. Clearing browser data may remove them.
+- Accounts are optional in the product plan but are not implemented in this static version.
+- Social platform and Google Calendar integrations are not implemented. Analytics shown here are manual, not live platform data.
+- Contact uses a placeholder `hello@yourdomain.com`. Replace it with a monitored address before launch.
+- Privacy Policy is a starter policy for the current static version. Review it against actual data practices and applicable requirements before launch, especially before adding advertising, analytics, accounts, forms or integrations.
+- No advertising or AI API scripts are included.
+- Test in current desktop and mobile browsers before publishing. This build has had source-level checks, not a full cross-browser end-to-end test.
+- CreatorKit is independent and is not affiliated with YouTube, TikTok, Instagram or Twitch.
