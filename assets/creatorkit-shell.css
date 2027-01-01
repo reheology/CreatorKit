@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
 :root{--ck-blue:#2563eb;--ck-blue-hover:#3b82f6;--ck-bg:#0b1224;--ck-panel:#111827;--ck-raised:#1e293b;--ck-line:#334155;--ck-text:#f8fafc;--ck-muted:#94a3b8;--ck-sidebar:250px;--ck-sidebar-mini:76px}
 body.ck-app{font-family:Inter,system-ui,sans-serif;background:var(--ck-bg);color:var(--ck-text);padding-left:var(--ck-sidebar);transition:padding-left .25s ease,background .2s ease}
 body.ck-app.ck-sidebar-mini{padding-left:var(--ck-sidebar-mini)}
