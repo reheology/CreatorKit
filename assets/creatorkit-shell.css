@@ -35,3 +35,5 @@ body.ck-app{background:var(--ck-bg);color:var(--ck-text)}body.ck-app .ck-mainbar
 
 .brand-logo{width:34px;height:34px;object-fit:contain;flex:none;border-radius:10px}.brand{gap:10px}
 .ck-ico{display:grid;place-items:center}.ck-ico svg{width:19px;height:19px;flex:none}
+
+body.ck-app.large-text :is(h1,h2,h3,.ck-stat,.ck-widget h3,.ck-section-head h2,.ck-task-column h3,.ck-brand){font-size:1.08em}body.ck-app.xlarge-text :is(h1,h2,h3,.ck-stat,.ck-widget h3,.ck-section-head h2,.ck-task-column h3,.ck-brand){font-size:1.15em}
