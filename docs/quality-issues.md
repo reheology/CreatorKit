@@ -3,7 +3,7 @@
 Audit date: 2027-01-02
 Branch: `creatorkit-3-block-2`
 Baseline commit observed before this audit record: `e256ef2e185f1e3a04ac5e5d019dee3721b6a589`
-Status: initial findings; repository-wide and browser verification are still in progress.
+Status: implementation underway; repository-wide and browser verification are still in progress.
 
 This is a visible issue register, not a declaration that every possible defect has been found. Findings remain open until a fix is verified.
 
@@ -11,11 +11,11 @@ This is a visible issue register, not a declaration that every possible defect h
 
 ### CK-PRIV-001 — Placeholder privacy contact details
 - Severity: High for public launch readiness.
-- Status: Open; owner information required.
+- Status: Placeholder removed; verified monitored contact still required for launch.
 - Location: `contact.html`, Contact section; `privacy.html`, Contact section.
-- Evidence: Contact page publishes `hello@yourdomain.com` and says it must be replaced before launch. Privacy page directs privacy questions to the Contact page.
-- Impact: Visitors have no confirmed monitored privacy/support contact.
-- Action: Replace with an address controlled and monitored by the site operator, and verify it. Do not publish a private home address.
+- Evidence: The placeholder `hello@yourdomain.com` has been removed. Both pages now state that a verified privacy/support contact has not yet been configured.
+- Impact: Visitors still have no confirmed monitored privacy/support contact.
+- Action: The site operator must supply and verify a monitored contact route before public launch. Do not publish a private home address.
 
 ### CK-PRIV-002 — Privacy policy is explicitly a starter policy
 - Severity: High for public launch readiness.
@@ -27,11 +27,11 @@ This is a visible issue register, not a declaration that every possible defect h
 
 ### CK-PERF-001 — Font loading implementation conflicts with the research record
 - Severity: Medium.
-- Status: Open.
+- Status: Partially remediated; browser and network verification pending.
 - Location: `assets/creatorkit-shell.css`, first @import; `privacy.html` and `contact.html`, Google Fonts links.
-- Evidence: The shared stylesheet requests eleven font families, while the research/overhaul record says the global request was reduced to three. Some standalone pages still declare a separate larger Google Fonts request.
+- Evidence before remediation: The shared stylesheet requested eleven font families while Appearance Settings offered three, and standalone pages duplicated larger font requests. The shared request now matches the three supported families and duplicate links were removed from the Privacy and Contact pages.
 - Impact: Unnecessary external requests, inconsistent typography and inaccurate performance documentation. Font requests also disclose ordinary connection metadata to the font provider.
-- Action: Standardize to the smallest supported font set, remove duplicate page-level imports, self-host only if licence and maintenance are reviewed, and retest typography and network traffic.
+- Action: Verify typography across all themes/pages, inspect actual network requests, and check for any remaining page-specific font requests. Consider self-hosting only after licence and maintenance review.
 
 ### CK-QA-001 — Browser and device test coverage is incomplete
 - Severity: High for release readiness.
@@ -110,3 +110,11 @@ The following require deeper inspection or actual runtime testing and are not la
 ## Reporting rule
 
 Do not remove a finding because a code change was made. Change it to Fixed only after the relevant check passes, and to Verified only after the required end-to-end evidence is recorded.
+
+
+### CK-CI-001 — Automated baseline checks added
+- Severity: Medium.
+- Status: Workflow and validator committed; execution not yet confirmed.
+- Location: `.github/workflows/quality-checks.yml`, `scripts/validate-site.mjs`.
+- Change: Added a dependency-free Node.js check for JavaScript syntax and local HTML `href`/`src` references, wired to GitHub Actions on development-branch pushes and pull requests to `main`.
+- Verification: The workflow run lookup returned no run for the validator-fix commit. Do not treat CI as passing until GitHub reports a completed successful run.
