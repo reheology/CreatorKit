@@ -52,3 +52,22 @@ if (failures.length) {
   console.log('PASS local HTML references:', htmlFiles.length, 'HTML files checked');
   console.log('PASS JavaScript syntax:', jsFiles.length, 'JavaScript files checked');
 }
+
+
+// Keep the local video editor wired into the tool directory and validate its required assets.
+const videoPagePath = path.join(root, 'video-editor.html');
+const videoScriptPath = path.join(root, 'assets', 'creatorkit-video-editor.js');
+const appPath = path.join(root, 'app.js');
+if (fs.existsSync(videoPagePath)) {
+  const videoPage = fs.readFileSync(videoPagePath, 'utf8');
+  const appSource = fs.existsSync(appPath) ? fs.readFileSync(appPath, 'utf8') : '';
+  if (!fs.existsSync(videoScriptPath)) {
+    failures.push('Local video editor page is present but assets/creatorkit-video-editor.js is missing.');
+  }
+  if (!videoPage.includes('assets/creatorkit-video-editor.js')) {
+    failures.push('video-editor.html does not load assets/creatorkit-video-editor.js.');
+  }
+  if (!appSource.includes("name:'Local Video Editor'") || !appSource.includes("href:'video-editor.html'")) {
+    failures.push('Local Video Editor is not registered in the creator toolbox.');
+  }
+}
