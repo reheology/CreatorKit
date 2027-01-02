@@ -206,3 +206,26 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Privacy boundary: The implementation uses a local object URL and browser media APIs; no CreatorKit upload endpoint is called by this code. This is a source-level observation, not an independently network-tested privacy guarantee.
 - Limitations: AI highlight detection, automatic captions, timeline tracks, robust muxing fallback, progress/cancel polish and broad codec compatibility are not implemented. Export may fail on unsupported browsers or source codecs.
 - Verification: Source and local references require a fresh automated workflow run. Real file import, audio preservation, trim accuracy, crop quality, export playback, cleanup and network traffic have not yet been tested in browsers.
+
+
+### CK-UI-001 — Theme tokens and font selections were overridden by later fixed styles
+- Severity: High.
+- Status: Shared override implemented; visual verification pending.
+- Evidence: The shared stylesheet contained repeated legacy rules with hard-coded light and dark colours and explicit font families. Appearance preferences updated body custom properties, but later page and component rules could continue overriding them.
+- Change: Added a final shared token layer for all eight themes, broad component surfaces, controls, text and typography. Selected body and heading font variables now cascade through common UI descendants.
+- Verification: CSS source checks confirm all theme token blocks and font-variable overrides exist. Browser screenshots across all themes/fonts are still required.
+
+### CK-UI-002 — Dashboard and toolbox icon sizing was inconsistent
+- Severity: Medium.
+- Status: Partially addressed in code; dashboard glyph replacement remains outstanding.
+- Evidence: Dashboard quick actions and pinned tools used Unicode glyphs with differing visual proportions. Toolbox cards also rendered text symbols.
+- Change: Toolbox cards, workflow headers and workflow tool rows now render consistent inline SVG icon artwork. Shared icon containers have fixed dimensions and centring. Sidebar navigation controls now use SVG icons.
+- Remaining: Dashboard quick-action and metric glyphs still need conversion to the shared SVG icon system.
+- Verification: Source compilation passed for toolbox and shell scripts; cross-platform browser visual inspection remains outstanding.
+
+### CK-VIDEO-003 — Video editor only supported a single continuous trim range
+- Severity: High.
+- Status: Multi-section editing and transcript-based subtitle generation implemented; browser verification pending.
+- Change: Added an ordered keep-section list, add/remove section controls, sequential preview and export that skips gaps, transcript-to-subtitle cue generation, SRT download and burned-in subtitles during WebM export.
+- Limitation: Subtitle generation formats a user-provided transcript. Automatic speech recognition and word-level AI timing are not included. Generated cue timings are evenly distributed across the selected output duration and may need manual adjustment in a future version.
+- Verification: JavaScript source compilation and editor control presence checks passed. Real media export, audio continuity, cut accuracy, subtitle timing and codec compatibility have not yet been browser-tested.
