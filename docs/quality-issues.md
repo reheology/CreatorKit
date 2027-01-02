@@ -141,3 +141,13 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Status: Manual parse/compile checks passed for ten JavaScript files, including the new backup utility and validator. The latest changes have not yet been confirmed by a new GitHub Actions run.
 - Scope: `app.js`, shell, toolbox, workspace, planning, appearance, writing studio, writing tools, backup utility and validator.
 - Limitation: Parsing does not execute code or establish browser behaviour.
+
+
+### CK-CI-002 — Initial backup-settings workflow run failed because the referenced script was not yet committed
+- Severity: Medium.
+- Status: Resolved in the next commit; follow-up run passed.
+- Affected run: [Run #4](https://github.com/reheology/CreatorKit/actions/runs/53281540549).
+- Exact failure: `settings.html` referenced `assets/creatorkit-backup.js`, but that file had not yet been committed to the branch at the time run #4 checked out commit `5f487f1407cf058c2fcad2e55ac19d1e2632ba4a`. The validator correctly reported: `Missing local reference in settings.html: assets/creatorkit-backup.js` and exited with code 1.
+- Resolution: The backup script was added in the subsequent commit [63af84a](https://github.com/reheology/CreatorKit/commit/63af84a1e22e3c52f58e33cbcf00184f6425c02c).
+- Verification: [Run #5](https://github.com/reheology/CreatorKit/actions/runs/53281563579) passed. Its logs confirm all 13 JavaScript files passed syntax checks and all 20 HTML files passed local-reference checks.
+- Separate warning: Run #4 also reported that `actions/checkout@v4` and `actions/setup-node@v4` target Node.js 20 and were being forced to run on Node.js 24. This was a deprecation warning, not the cause of the failure. Updating the action versions remains a maintenance task.
