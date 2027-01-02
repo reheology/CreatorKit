@@ -388,3 +388,54 @@ body.ck-app .studio-note{margin-top:15px;line-height:1.65;color:var(--ck-muted)}
 body.ck-app[data-theme="midnight"] .studio-panel{background:var(--ck-panel);border-color:var(--ck-line)}
 body.ck-app[data-theme="midnight"] .studio-fields input,body.ck-app[data-theme="midnight"] .studio-fields select,body.ck-app[data-theme="midnight"] .studio-fields textarea{background:var(--ck-bg);color:var(--ck-text);border-color:var(--ck-line)}
 @media(max-width:760px){body.ck-app .studio-grid{grid-template-columns:1fr}body.ck-app .studio-fields{grid-template-columns:1fr}body.ck-app .studio-panel{padding:16px}}
+
+
+/* Appearance consistency patch: apply selected tokens to every shared surface. */
+body.ck-app,body.ck-app :where(p,li,label,button,input,select,textarea,a,small,strong,span,div){
+  font-family:var(--font,"DM Sans"),system-ui,sans-serif;
+}
+body.ck-app :where(h1,h2,h3,h4,h5,h6,.ck-brand,.brand){
+  font-family:var(--heading,var(--font,"Manrope")),system-ui,sans-serif;
+}
+body.ck-app{background:var(--ck-bg)!important;color:var(--ck-text)!important}
+body.ck-app .ck-sidebar,body.ck-app .ck-mainbar,body.ck-app .ck-search-dialog,
+body.ck-app .ck-widget,body.ck-app .ck-project-card,body.ck-app .ck-note-card,
+body.ck-app .ck-editor,body.ck-app .ck-plan-panel,body.ck-app .ck-task-column,
+body.ck-app .ck-calendar,body.ck-app .ck-plan-row,body.ck-app .workflow-group,
+body.ck-app .recent-tools-section,body.ck-app .studio-panel,body.ck-app .surface,
+body.ck-app .tool-card,body.ck-app .info-card{
+ background:var(--ck-panel)!important;color:var(--ck-text)!important;border-color:var(--ck-line)!important;
+}
+body.ck-app :where(.ck-nav a,.ck-settings-link,.ck-collapse,.ck-theme,.ck-brand,.ck-section-head h2,.ck-widget h3,.ck-project-card h3,.ck-note-card h3,.workflow-tool,.workflow-summary,.tool-card h3,.lead,.muted){
+ color:var(--ck-text);
+}
+body.ck-app :where(input,select,textarea,.ck-search-trigger,.ck-search-input,.studio-result,.workflow-tool,.recent-tool-link){
+ background:var(--ck-raised)!important;color:var(--ck-text)!important;border-color:var(--ck-line)!important;
+}
+body.ck-app :where(.ck-nav a.active,.ck-settings-link.active,.ck-nav a:hover,.ck-settings-link:hover,.ck-widget-icon,.ck-shortcut span:first-child,.tool-symbol,.workflow-icon,.workflow-tool-symbol){
+ background:color-mix(in srgb,var(--ck-blue) 15%,var(--ck-panel))!important;color:var(--ck-blue)!important;
+}
+body.ck-app :where(.btn.primary,.ck-btn.primary,.ck-plan-btn.primary,.ck-task-tab.active){
+ background:var(--ck-blue)!important;border-color:var(--ck-blue)!important;color:#fff!important;
+}
+body.ck-app .site-footer{background:var(--ck-panel)!important;color:var(--ck-text)!important;border-color:var(--ck-line)!important}
+body.ck-app .ck-local-status{background:var(--ck-panel);color:var(--ck-muted);border-color:var(--ck-line)}
+body.ck-app .ck-ico,body.ck-app .ck-ico svg,body.ck-app .ck-widget-icon svg,
+body.ck-app .ck-shortcut-icon,body.ck-app .tool-symbol svg,body.ck-app .workflow-tool-symbol svg,
+body.ck-app .workflow-icon svg{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px}
+body.ck-app .ck-widget-icon,body.ck-app .ck-shortcut span:first-child,body.ck-app .tool-symbol,body.ck-app .workflow-icon,body.ck-app .workflow-tool-symbol{
+ width:40px;height:40px;min-width:40px;display:grid;place-items:center;line-height:1;border-radius:11px;font-size:0;
+}
+body.ck-app .ck-shortcut{display:inline-flex;align-items:center;gap:11px;min-height:56px}
+body.ck-app .ck-shortcut span:first-child svg{width:19px;height:19px;display:block}
+body.ck-app .workflow-icon{width:44px;height:44px;min-width:44px}
+body.ck-app .workflow-tool-symbol{width:34px;height:34px;min-width:34px}
+body.ck-app .tool-symbol{width:42px;height:42px;min-width:42px}
+body.ck-app[data-theme="rose"]{--ck-bg:#21151d;--ck-panel:#30202b;--ck-raised:#432c3b;--ck-line:#604253;--ck-text:#fff1f5;--ck-muted:#d0aebb;--ck-blue:#f472b6;--ck-blue-hover:#f9a8d4}
+body.ck-app[data-theme="ocean"]{--ck-bg:#071a2b;--ck-panel:#0d2940;--ck-raised:#143751;--ck-line:#24506b;--ck-text:#e8f7ff;--ck-muted:#9ab9ca;--ck-blue:#20b8d5;--ck-blue-hover:#67d5e7}
+body.ck-app[data-theme="purple"]{--ck-bg:#130f24;--ck-panel:#201a38;--ck-raised:#30264c;--ck-line:#473b68;--ck-text:#f4efff;--ck-muted:#b8aaca;--ck-blue:#a78bfa;--ck-blue-hover:#c4b5fd}
+body.ck-app[data-theme="forest"]{--ck-bg:#0c1917;--ck-panel:#132522;--ck-raised:#1b3530;--ck-line:#2a4942;--ck-text:#e9faf4;--ck-muted:#9bb9ae;--ck-blue:#34d399;--ck-blue-hover:#6ee7b7}
+body.ck-app[data-theme="slate"]{--ck-bg:#111827;--ck-panel:#1f2937;--ck-raised:#293548;--ck-line:#37465c;--ck-text:#f1f5f9;--ck-muted:#a7b4c5;--ck-blue:#60a5fa;--ck-blue-hover:#93c5fd}
+body.ck-app[data-theme="light"]{--ck-bg:#f7f8f6;--ck-panel:#fff;--ck-raised:#f1f4f0;--ck-line:#e2e7e1;--ck-text:#202722;--ck-muted:#69746c;--ck-blue:#356bda;--ck-blue-hover:#2859bd}
+body.ck-app[data-theme="high-contrast"]{--ck-bg:#000;--ck-panel:#101010;--ck-raised:#202020;--ck-line:#888;--ck-text:#fff;--ck-muted:#eee;--ck-blue:#ffdf00;--ck-blue-hover:#fff176}
+body.ck-app[data-theme="high-contrast"] :where(a,button,input,select,textarea){outline-offset:3px}
