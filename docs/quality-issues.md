@@ -118,3 +118,12 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Location: `.github/workflows/quality-checks.yml`, `scripts/validate-site.mjs`.
 - Change: Added a dependency-free Node.js check for JavaScript syntax and local HTML `href`/`src` references, wired to GitHub Actions on development-branch pushes and pull requests to `main`.
 - Verification: The workflow run lookup returned no run for the validator-fix commit. Do not treat CI as passing until GitHub reports a completed successful run.
+
+
+### CK-DATA-001 — User-controlled local backup and restore added
+- Severity: High for data portability and recovery.
+- Status: Implemented in source; functional browser testing pending.
+- Location: `settings.html`, `assets/creatorkit-backup.js`, `privacy.html`, `README.md`.
+- Change: Added a user-initiated JSON export of `ck-` localStorage entries and a validated restore flow. Import is limited to 5 MB and 100 keys, accepts only CreatorKit-prefixed keys and string values, replaces matching keys only, asks for confirmation, and attempts to roll back if a storage write fails. Other browser storage keys are left unchanged.
+- Privacy: Updated the privacy notice to explain the local download, restore behaviour and sensitivity of backup files.
+- Verification required: Test export contents, invalid files, maximum-size handling, restore, rollback, reload persistence and data compatibility across current browsers. Do not mark verified until those tests pass.
