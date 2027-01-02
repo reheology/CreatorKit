@@ -1,0 +1,83 @@
+# CreatorKit Quality and Audit Issues
+
+Audit date: 2027-01-02
+Branch: `creatorkit-3-block-2`
+Baseline commit observed before this audit record: `e256ef2e185f1e3a04ac5e5d019dee3721b6a589`
+Status: initial findings; repository-wide and browser verification are still in progress.
+
+This is a visible issue register, not a declaration that every possible defect has been found. Findings remain open until a fix is verified.
+
+## Confirmed findings
+
+### CK-PRIV-001 — Placeholder privacy contact details
+- Severity: High for public launch readiness.
+- Status: Open; owner information required.
+- Location: `contact.html`, Contact section; `privacy.html`, Contact section.
+- Evidence: Contact page publishes `hello@yourdomain.com` and says it must be replaced before launch. Privacy page directs privacy questions to the Contact page.
+- Impact: Visitors have no confirmed monitored privacy/support contact.
+- Action: Replace with an address controlled and monitored by the site operator, and verify it. Do not publish a private home address.
+
+### CK-PRIV-002 — Privacy policy is explicitly a starter policy
+- Severity: High for public launch readiness.
+- Status: Open; legal/operator review required.
+- Location: `privacy.html`, launch checklist and policy sections.
+- Evidence: The page labels itself a starter policy and says jurisdiction-specific disclosures and operator contact details must be added.
+- Impact: The page is not a complete, approved privacy notice for a public commercial service.
+- Action: Map every actual data flow, storage location, third-party request, purpose, retention period, user choice and contact route. Obtain qualified review before public commercial launch. Do not invent a legal entity, address or retention period.
+
+### CK-PERF-001 — Font loading implementation conflicts with the research record
+- Severity: Medium.
+- Status: Open.
+- Location: `assets/creatorkit-shell.css`, first @import; `privacy.html` and `contact.html`, Google Fonts links.
+- Evidence: The shared stylesheet requests eleven font families, while the research/overhaul record says the global request was reduced to three. Some standalone pages still declare a separate larger Google Fonts request.
+- Impact: Unnecessary external requests, inconsistent typography and inaccurate performance documentation. Font requests also disclose ordinary connection metadata to the font provider.
+- Action: Standardize to the smallest supported font set, remove duplicate page-level imports, self-host only if licence and maintenance are reviewed, and retest typography and network traffic.
+
+### CK-QA-001 — Browser and device test coverage is incomplete
+- Severity: High for release readiness.
+- Status: Open.
+- Location: `docs/creator-workspace-overhaul.md`, QA performed and Known remaining work.
+- Evidence: The implementation record states that full browser, mobile-device, screen-reader, network-inspection and real video-processing tests have not been performed.
+- Impact: Syntax checks and simulated tool executions do not establish end-to-end reliability.
+- Action: Build and execute a repeatable browser/device matrix. Record each test as passed, failed, blocked or not run.
+
+### CK-VIDEO-001 — Local AI video editing is not implemented
+- Severity: Medium; planned feature incomplete.
+- Status: Open; not a current runtime defect.
+- Location: `docs/connected-workflows-local-video-ai-plan.md`.
+- Evidence: The document explicitly describes a plan, not an implemented feature.
+- Impact: The promised future workflow cannot yet be used.
+- Action: Implement a manual local editor foundation first. Add AI only after codec capability, performance, cleanup and network behaviour are verified.
+
+### CK-LEGAL-001 — Legal coverage and operator facts are not launch-ready
+- Severity: High for public commercial launch.
+- Status: Open; legal review required.
+- Location: `privacy.html`, `contact.html`; no verified Terms page was found in the files inspected for this initial audit.
+- Evidence: Starter privacy language and placeholder contact details remain. No approved terms or verified operator details were established by this audit.
+- Impact: Users may not receive complete, accurate information about the service and its operator.
+- Action: Determine the actual operator and business model, then have the applicable terms and disclosures reviewed. Do not copy boilerplate or claim a law applies without checking its scope and commencement.
+
+## Research references to apply during remediation
+
+- Office of the Privacy Commissioner of Canada, meaningful consent: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/
+- Office of the Privacy Commissioner of Canada, guidelines for obtaining meaningful consent: https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/collecting-personal-information-and-consent/consent/gl_omc_201805/
+- Office of the Privacy Commissioner of Canada, openness: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_openness/
+- Ontario, AODA website requirements and scope: https://www.ontario.ca/page/how-make-websites-accessible
+- CRTC, CASL requirements: https://web.crtc.gc.ca/eng/internet/anti/reg.htm
+- Ontario Consumer Protection Act, 2023: https://www.ontario.ca/laws/statute/23c23 (the official page currently says it is not yet in force; do not treat it as operative law unless commencement is confirmed).
+
+## Not yet established
+
+The following require deeper inspection or actual runtime testing and are not labelled defects yet:
+- Whether every tool has correct validation, reset, copy, save and edge-case behaviour.
+- Whether all pages render correctly across browsers, viewport sizes and themes.
+- Whether localStorage writes handle quota errors, corrupt records and migration failures safely.
+- Whether any additional third-party requests, trackers or unexpected network transfers occur at runtime.
+- Whether user-controlled export/import is safe and preserves all existing records.
+- Whether all generated DOM content safely handles untrusted text.
+- Whether keyboard navigation, screen-reader output, contrast and zoom meet the selected accessibility target.
+- Whether local video processing and exports work within real device memory and codec limits.
+
+## Reporting rule
+
+Do not remove a finding because a code change was made. Change it to Fixed only after the relevant check passes, and to Verified only after the required end-to-end evidence is recorded.
