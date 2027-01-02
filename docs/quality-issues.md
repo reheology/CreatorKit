@@ -186,3 +186,13 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Location: `assets/creatorkit-workspace.js`, `assets/creatorkit-workspace.css`.
 - Change: Added explicit Move up and Move down buttons to every dashboard widget section. The controls update the same existing `ck-dashboard-v1` order setting used by drag-and-drop, so users do not need a pointer gesture to arrange the dashboard. Added visible keyboard focus styling and mobile sizing.
 - Verification: JavaScript parse passed. CSS brace-balance checks passed for shell, workspace and planning stylesheets. Static HTML duplicate-ID checks passed on the dashboard, toolbox, privacy and contact pages. Actual keyboard and mobile browser interaction remains untested.
+
+
+### CK-PERF-002 — Late duplicate Google Fonts import was invalid and redundant
+- Severity: Medium.
+- Status: Fixed in code; network and rendered-font verification pending.
+- Location: `assets/creatorkit-shell.css`, previously immediately after the `/* Unified CreatorKit appearance system */` comment.
+- Evidence: A second Google Fonts `@import` requesting eleven families appeared after earlier CSS rules. CSS imports are required to precede ordinary style rules, so this late import was invalid and could be ignored by browsers. It also contradicted the intended three-family font request.
+- Change: Removed the late eleven-family import. The single remaining top-level import requests only DM Sans, Inter and Manrope.
+- Verification: Repository source confirms exactly one `@import url(` remains in the shared stylesheet. Browser rendering and network inspection have not yet been performed.
+- Commit: `16adbba823cec3aa992a44121f48a29cef9af891`.
