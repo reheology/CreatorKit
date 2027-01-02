@@ -135,3 +135,9 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Evidence: During backup implementation, the first create-file call omitted the development-branch argument and created `assets/creatorkit-backup.js` on `main` (commit [fa6def3](https://github.com/reheology/CreatorKit/commit/fa6def314de5adc5484211bcd34377b2f6c85993)). The file was immediately deleted from `main` in [6330677](https://github.com/reheology/CreatorKit/commit/6330677a092a60c128f1648d8c147fcd91de0a11). A subsequent repository fetch confirmed the file is absent from the current `main` tree. The file had no references from production pages, but whether Cloudflare Pages briefly deployed the transient commit has not been established.
 - Resolution: The backup utility was recreated on `creatorkit-3-block-2` (commit [63af84a](https://github.com/reheology/CreatorKit/commit/63af84a1e22e3c52f58e33cbcf00184f6425c02c)). No further writes were made to `main`.
 - Follow-up: Check Cloudflare Pages deployment history before any release. Continue to pass the branch explicitly on every GitHub write and verify the target branch after each change.
+
+
+### CK-QA-002 — JavaScript source compile checks expanded after backup and storage changes
+- Status: Manual parse/compile checks passed for ten JavaScript files, including the new backup utility and validator. The latest changes have not yet been confirmed by a new GitHub Actions run.
+- Scope: `app.js`, shell, toolbox, workspace, planning, appearance, writing studio, writing tools, backup utility and validator.
+- Limitation: Parsing does not execute code or establish browser behaviour.
