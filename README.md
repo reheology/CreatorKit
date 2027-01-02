@@ -21,7 +21,7 @@ Writing and calculator studio outputs can be saved to Notes locally. Planned con
 
 ## Local data
 
-Project, note, dashboard, content planner, task and appearance data are stored in browser localStorage on the current device. They do not sync between browsers or devices. Clearing browser data may remove them. No cloud backup or automated export has been introduced. Preserve the current keys and migration paths when changing data structures.
+Project, note, dashboard, content planner, task and appearance data are stored in browser localStorage on the current device. They do not sync between browsers or devices. Clearing browser data may remove them. There is no cloud backup or automatic sync. Settings now includes a user-initiated JSON export and restore for CreatorKit localStorage keys. Backup files may contain private notes and plans, so users should store them securely. Preserve current keys and migration paths when changing data structures.
 
 ## Local video AI roadmap
 
