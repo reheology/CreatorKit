@@ -151,3 +151,12 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Resolution: The backup script was added in the subsequent commit [63af84a](https://github.com/reheology/CreatorKit/commit/63af84a1e22e3c52f58e33cbcf00184f6425c02c).
 - Verification: [Run #5](https://github.com/reheology/CreatorKit/actions/runs/53281563579) passed. Its logs confirm all 13 JavaScript files passed syntax checks and all 20 HTML files passed local-reference checks.
 - Separate warning: Run #4 also reported that `actions/checkout@v4` and `actions/setup-node@v4` target Node.js 20 and were being forced to run on Node.js 24. This was a deprecation warning, not the cause of the failure. Updating the action versions remains a maintenance task.
+
+
+### CK-UX-TOOL-001 — Toolbox discovery controls and recent history added
+- Severity: Medium.
+- Status: Implemented in source; browser verification pending.
+- Location: `tools.html`, `app.js`.
+- Changes: Added live result counts for search/filter results, Expand all and Collapse all controls, and a Recently opened section showing up to five tools. Recent tool history is stored locally under `ck-recent-tools-v1`, can be cleared by the user, and fails quietly if browser storage is unavailable. Tool cards retain the existing workflow grouping and links.
+- Accessibility: Result count uses a polite status region; controls are native buttons; recent history is hidden when empty.
+- Verification: Source compilation passed for `app.js`; static HTML ID checks found no duplicate IDs and confirmed all new control IDs exist. Browser interaction, keyboard behaviour, mobile layout and persistence still require testing. A new GitHub Actions run for this latest commit has not yet been confirmed.
