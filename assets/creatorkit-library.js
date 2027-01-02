@@ -1,0 +1,1 @@
+(()=>{'use strict';const read=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}};const p=document.getElementById('library-project-count'),n=document.getElementById('library-note-count');if(p)p.textContent=read('ck-projects-v1').length+' projects on this device';if(n)n.textContent=read('ck-notes-v2').length+' notes on this device'})();
