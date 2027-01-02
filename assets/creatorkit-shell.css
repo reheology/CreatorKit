@@ -373,3 +373,19 @@ body.ck-app[data-theme="midnight"] .workflow-tool:hover{background:#304334}
 @media(prefers-reduced-motion:reduce){
   body.ck-app *,body.ck-app *::before,body.ck-app *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Shared calculator and template studio surfaces */
+body.ck-app .studio-grid{gap:16px;margin-top:27px;align-items:start}
+body.ck-app .studio-panel{padding:clamp(17px,2vw,24px);border:1px solid var(--ck-line);border-radius:16px;background:var(--ck-panel);box-shadow:var(--ck-shadow-soft)}
+body.ck-app .studio-panel h2{font-size:17px;font-weight:750;letter-spacing:-.035em;margin:0 0 17px}
+body.ck-app .studio-fields{gap:14px}
+body.ck-app .studio-fields label{font-size:12px;font-weight:650;color:var(--ck-muted);line-height:1.5}
+body.ck-app .studio-fields input,body.ck-app .studio-fields select,body.ck-app .studio-fields textarea{min-height:42px;padding:10px 12px;border:1px solid var(--ck-line);border-radius:10px;background:var(--ck-bg);color:var(--ck-text)}
+body.ck-app .studio-fields textarea{min-height:112px}
+body.ck-app .studio-result{min-height:230px;padding:17px;border-radius:12px;background:var(--ck-raised);border-color:var(--ck-line);color:var(--ck-text);font-size:13px;line-height:1.75}
+body.ck-app .studio-actions{gap:8px}
+body.ck-app .studio-actions .btn{min-height:40px;border-radius:10px}
+body.ck-app .studio-note{margin-top:15px;line-height:1.65;color:var(--ck-muted)}
+body.ck-app[data-theme="midnight"] .studio-panel{background:var(--ck-panel);border-color:var(--ck-line)}
+body.ck-app[data-theme="midnight"] .studio-fields input,body.ck-app[data-theme="midnight"] .studio-fields select,body.ck-app[data-theme="midnight"] .studio-fields textarea{background:var(--ck-bg);color:var(--ck-text);border-color:var(--ck-line)}
+@media(max-width:760px){body.ck-app .studio-grid{grid-template-columns:1fr}body.ck-app .studio-fields{grid-template-columns:1fr}body.ck-app .studio-panel{padding:16px}}
