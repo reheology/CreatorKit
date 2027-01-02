@@ -168,3 +168,13 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Change: Updated `actions/checkout` and `actions/setup-node` from v4 to v7. Their official repositories identify v7 as the current major and document Node.js 24 runtime support. The validator itself is configured to run on Node.js 22, which is sufficient for this dependency-free script.
 - Rationale: Address the Node.js 20 deprecation warning from the earlier workflow run. See the official [checkout release documentation](https://github.com/actions/checkout) and [setup-node documentation](https://github.com/actions/setup-node).
 - Verification: Awaiting a successful Actions run on the updated workflow.
+
+
+### CK-UX-REDESIGN-001 — Shared CreatorKit 3.0 interface refinement
+- Severity: Medium.
+- Status: Implemented in development branch; visual/browser verification pending.
+- Location: `assets/creatorkit-shell.css`.
+- Scope: Added a shared visual refinement layer for workspace pages, navigation, dashboard widgets, project/note cards, planning surfaces, forms, buttons, dialogs, tool workflow directory, and calculator/template studios.
+- Design changes: More consistent spacing and typography, restrained card borders and shadows, clearer hierarchy, improved control sizing, more consistent accent tokens, workflow card layout, hover/press feedback, and mobile responsive rules. Existing DOM structures, routes and local data keys were not changed by this CSS-only increment.
+- Accessibility considerations: Existing focus-visible styling is retained and enhanced control states are added; reduced-motion preference is respected. Contrast and screen-reader review still required.
+- Verification: Source changes committed. CSS syntax and visual rendering have not been independently browser-tested. Need verify all eight appearance themes, 320px–desktop widths, and the full page/tool inventory. Run the GitHub Actions workflow for syntax/reference checks, noting it does not parse CSS.
