@@ -251,3 +251,125 @@ body.ck-app[data-theme="midnight"] .ck-day-num,body.ck-app[data-theme="midnight"
 body.ck-app[data-theme="midnight"] .ck-welcome p,body.ck-app[data-theme="midnight"] .lead,body.ck-app[data-theme="midnight"] .ck-widget p,body.ck-app[data-theme="midnight"] .ck-project-card p,body.ck-app[data-theme="midnight"] .ck-note-card p,body.ck-app[data-theme="midnight"] .ck-task-card small{color:#adbaae}
 @media(max-width:760px){body.ck-app .container{width:calc(100% - 32px)}body.ck-app .ck-mainbar{padding:0 16px}body.ck-app .ck-local-status{display:none}body.ck-app .page{padding-top:24px}.ck-plan-switch{width:100%}.ck-plan-switch button{flex:1}}
 @media(prefers-reduced-motion:reduce){body.ck-app *,body.ck-app *:before,body.ck-app *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* CreatorKit 3.0 refinement: shared workspace design system */
+:root{
+  --ck-accent:#47765a;
+  --ck-accent-soft:#eaf2eb;
+  --ck-page-width:1320px;
+  --ck-card-radius:16px;
+  --ck-control-radius:10px;
+  --ck-shadow-soft:0 5px 20px rgba(27,45,31,.045);
+  --ck-shadow-hover:0 12px 30px rgba(27,45,31,.085);
+}
+body.ck-app{
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(111,151,119,.055),transparent 34rem),
+    var(--ck-bg);
+  color:var(--ck-text);
+  letter-spacing:-.005em;
+}
+body.ck-app .container{width:min(var(--ck-page-width),calc(100% - 72px))}
+body.ck-app .page{padding-top:46px;padding-bottom:88px}
+body.ck-app h1,body.ck-app h2,body.ck-app h3{letter-spacing:-.045em}
+body.ck-app .ck-mainbar{height:68px;padding-inline:clamp(18px,3vw,42px)}
+body.ck-app .ck-sidebar{padding:23px 15px}
+body.ck-app .ck-brand{margin-bottom:4px}
+body.ck-app .ck-nav a,body.ck-app .ck-settings-link{min-height:43px;border-radius:10px;transition:background .18s ease,color .18s ease,transform .18s ease}
+body.ck-app .ck-nav a:hover,body.ck-app .ck-settings-link:hover{transform:translateX(2px)}
+body.ck-app .ck-nav a.active,body.ck-app .ck-settings-link.active{background:var(--ck-accent-soft);color:var(--ck-accent)}
+body.ck-app .ck-nav a.active:before{background:var(--ck-accent)}
+body.ck-app .ck-search-trigger{max-width:520px;height:40px;border-radius:11px}
+body.ck-app .ck-local-status{padding:7px 10px;border:1px solid var(--ck-line);border-radius:999px;background:var(--ck-panel)}
+body.ck-app .ck-welcome{padding-top:25px;margin-bottom:34px}
+body.ck-app .ck-welcome h1,body.ck-app .page h1{font-size:clamp(34px,4.2vw,50px);line-height:1.08;letter-spacing:-.055em}
+body.ck-app .ck-welcome p,body.ck-app .lead{font-size:15px;max-width:690px;line-height:1.8}
+body.ck-app .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.55px}
+body.ck-app .ck-section-head{margin:34px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+body.ck-app .ck-section-head h2{font-size:19px;letter-spacing:-.035em}
+body.ck-app .ck-widget,body.ck-app .ck-project-card,body.ck-app .ck-note-card,body.ck-app .ck-editor,body.ck-app .ck-plan-panel,body.ck-app .ck-task-column{
+  border-radius:var(--ck-card-radius);box-shadow:var(--ck-shadow-soft);transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease
+}
+body.ck-app .ck-widget{padding:21px}
+body.ck-app .ck-widget:hover,body.ck-app .ck-project-card:hover,body.ck-app .ck-note-card:hover{box-shadow:var(--ck-shadow-hover);border-color:color-mix(in srgb,var(--ck-accent) 22%,var(--ck-line))}
+body.ck-app .ck-stat{font-size:clamp(27px,3vw,34px);letter-spacing:-.055em}
+body.ck-app .ck-widget-icon,body.ck-app .ck-shortcut span:first-child{width:38px;height:38px;border-radius:11px}
+body.ck-app .ck-shortcuts{gap:11px}
+body.ck-app .ck-shortcut{min-height:54px;border-radius:12px;padding:12px 15px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+body.ck-app .ck-shortcut:hover{transform:translateY(-2px);box-shadow:var(--ck-shadow-soft)}
+body.ck-app .ck-project-card,body.ck-app .ck-note-card{border-radius:14px}
+body.ck-app .ck-btn,body.ck-app .ck-plan-btn,body.ck-app .ck-task-tab{min-height:39px;border-radius:10px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+body.ck-app .ck-btn:active,body.ck-app .ck-plan-btn:active{transform:scale(.98)}
+body.ck-app .ck-btn.primary,body.ck-app .ck-plan-btn.primary,body.ck-app .ck-task-tab.active{background:var(--ck-accent);border-color:var(--ck-accent)}
+body.ck-app .ck-form input,body.ck-app .ck-form textarea,body.ck-app .ck-form select,body.ck-app .ck-plan-form input,body.ck-app .ck-plan-form select{
+  min-height:41px;border-radius:10px;padding:9px 12px;transition:border-color .18s ease,box-shadow .18s ease
+}
+body.ck-app input:focus-visible,body.ck-app textarea:focus-visible,body.ck-app select:focus-visible{outline:0;border-color:#779a80;box-shadow:0 0 0 3px rgba(91,137,101,.16)}
+body.ck-app .ck-calendar,body.ck-app .ck-plan-row,body.ck-app .ck-task-card{border-radius:12px}
+body.ck-app .ck-task-column{border-radius:14px;padding:13px}
+body.ck-app .ck-task-card{box-shadow:0 1px 3px rgba(20,35,24,.035)}
+body.ck-app .ck-task-card:hover{border-color:#b9cbb9;box-shadow:var(--ck-shadow-soft)}
+body.ck-app .ck-modal-panel,body.ck-app .ck-search-dialog{border-radius:17px;box-shadow:0 24px 80px rgba(19,34,23,.18)}
+body.ck-app .site-footer{margin-top:32px}
+body.ck-app .toast{border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+/* Toolbox directory */
+body.ck-app .workflow-intro{max-width:760px;margin:8px 0 30px}
+body.ck-app .workflow-intro h1{max-width:760px;margin-top:12px}
+body.ck-app .workflow-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,270px);gap:12px;margin:0 0 15px}
+body.ck-app .workflow-controls input,body.ck-app .workflow-controls select{
+  width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--ck-line);border-radius:12px;background:var(--ck-panel);color:var(--ck-text);box-shadow:var(--ck-shadow-soft)
+}
+body.ck-app .directory-toolbar{min-height:38px;margin-bottom:12px}
+body.ck-app .directory-actions .btn,body.ck-app .section-heading .btn{border-radius:9px}
+body.ck-app .workflow-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+body.ck-app .workflow-group{min-width:0;overflow:hidden;background:var(--ck-panel);border:1px solid var(--ck-line);border-radius:16px;box-shadow:var(--ck-shadow-soft);transition:border-color .2s ease,box-shadow .2s ease}
+body.ck-app .workflow-group:hover{border-color:color-mix(in srgb,var(--ck-accent) 28%,var(--ck-line));box-shadow:var(--ck-shadow-hover)}
+body.ck-app .workflow-group[open]{grid-column:span 2}
+body.ck-app .workflow-summary{min-height:88px;padding:17px 19px;gap:13px}
+body.ck-app .workflow-summary-copy h2{font-size:15px;letter-spacing:-.025em}
+body.ck-app .workflow-summary-copy p{font-size:12px;line-height:1.5}
+body.ck-app .workflow-icon{width:43px;height:43px;flex:0 0 43px;border-radius:13px}
+body.ck-app .workflow-count{padding:5px 9px;border-radius:999px;background:var(--ck-raised);font-size:10px}
+body.ck-app .workflow-tools{padding:2px 14px 15px;gap:8px}
+body.ck-app .workflow-tool{min-height:64px;padding:11px 12px;border-radius:11px;background:var(--ck-raised);border:1px solid transparent;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+body.ck-app .workflow-tool:hover{background:var(--ck-panel);border-color:var(--ck-line);transform:translateY(-1px)}
+body.ck-app .workflow-tool-symbol{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--ck-accent-soft);color:var(--ck-accent)}
+body.ck-app .workflow-tool-copy strong{font-size:12px;letter-spacing:-.01em}
+body.ck-app .workflow-tool-copy small{font-size:11px;line-height:1.5}
+body.ck-app .recent-tools-section{border-radius:15px;background:var(--ck-panel);border-color:var(--ck-line);box-shadow:var(--ck-shadow-soft)}
+body.ck-app .recent-tool-link{border-radius:10px;background:var(--ck-raised);border-color:var(--ck-line)}
+body.ck-app .workflow-tip{border-radius:13px;padding:15px 17px;line-height:1.7}
+body.ck-app .workflow-empty{border-radius:14px}
+body.ck-app[data-theme="midnight"]{
+  --ck-accent:#91c59a;--ck-accent-soft:#263b2b;
+  background:radial-gradient(ellipse at 92% 0%,rgba(116,170,124,.08),transparent 34rem),var(--ck-bg)
+}
+body.ck-app[data-theme="midnight"] .workflow-group,
+body.ck-app[data-theme="midnight"] .recent-tools-section{background:var(--ck-panel);border-color:var(--ck-line)}
+body.ck-app[data-theme="midnight"] .workflow-controls input,
+body.ck-app[data-theme="midnight"] .workflow-controls select{background:var(--ck-panel);color:var(--ck-text);border-color:var(--ck-line)}
+body.ck-app[data-theme="midnight"] .workflow-tool{background:var(--ck-raised);color:var(--ck-text)}
+body.ck-app[data-theme="midnight"] .workflow-tool:hover{background:#304334}
+@media(max-width:900px){
+  body.ck-app .container{width:calc(100% - 44px)}
+  body.ck-app .workflow-list{grid-template-columns:1fr}
+  body.ck-app .workflow-group[open]{grid-column:auto}
+}
+@media(max-width:760px){
+  body.ck-app .container{width:calc(100% - 32px)}
+  body.ck-app .page{padding-top:27px;padding-bottom:58px}
+  body.ck-app .ck-mainbar{height:60px;padding-inline:13px}
+  body.ck-app .ck-search-trigger{font-size:12px;justify-content:flex-start}
+  body.ck-app .ck-section-head{align-items:flex-start;flex-direction:column}
+  body.ck-app .workflow-controls{grid-template-columns:1fr}
+  body.ck-app .workflow-summary{padding:15px;min-height:80px}
+  body.ck-app .workflow-tools{grid-template-columns:1fr;padding-inline:10px}
+  body.ck-app .directory-toolbar{align-items:flex-start;flex-direction:column}
+  body.ck-app .directory-actions{width:100%}
+  body.ck-app .directory-actions .btn{flex:1}
+  body.ck-app .recent-tools-section{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ck-app *,body.ck-app *::before,body.ck-app *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
