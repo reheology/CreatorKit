@@ -178,3 +178,11 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Design changes: More consistent spacing and typography, restrained card borders and shadows, clearer hierarchy, improved control sizing, more consistent accent tokens, workflow card layout, hover/press feedback, and mobile responsive rules. Existing DOM structures, routes and local data keys were not changed by this CSS-only increment.
 - Accessibility considerations: Existing focus-visible styling is retained and enhanced control states are added; reduced-motion preference is respected. Contrast and screen-reader review still required.
 - Verification: Source changes committed. CSS syntax and visual rendering have not been independently browser-tested. Need verify all eight appearance themes, 320px–desktop widths, and the full page/tool inventory. Run the GitHub Actions workflow for syntax/reference checks, noting it does not parse CSS.
+
+
+### CK-UX-DASH-001 — Keyboard-accessible dashboard section reordering
+- Severity: Low.
+- Status: Implemented; source checks passed; browser verification pending.
+- Location: `assets/creatorkit-workspace.js`, `assets/creatorkit-workspace.css`.
+- Change: Added explicit Move up and Move down buttons to every dashboard widget section. The controls update the same existing `ck-dashboard-v1` order setting used by drag-and-drop, so users do not need a pointer gesture to arrange the dashboard. Added visible keyboard focus styling and mobile sizing.
+- Verification: JavaScript parse passed. CSS brace-balance checks passed for shell, workspace and planning stylesheets. Static HTML duplicate-ID checks passed on the dashboard, toolbox, privacy and contact pages. Actual keyboard and mobile browser interaction remains untested.
