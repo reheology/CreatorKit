@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trim and reframe a video locally in your browser with CreatorKit.">
+<title>Local Video Editor | CreatorKit</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/creatorkit-shell.css">
+<style>
+.ck-video-editor{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:20px;align-items:start}.ck-video-panel{min-width:0;padding:20px;border:1px solid var(--ck-line);border-radius:16px;background:var(--ck-panel);box-shadow:var(--ck-shadow-soft)}.ck-video-stage{display:grid;place-items:center;min-height:280px;padding:16px;border-radius:13px;background:#101713;overflow:hidden}.ck-video-stage video{display:block;max-width:100%;max-height:65vh;background:#050505}.ck-video-stage.portrait video{aspect-ratio:9/16;object-fit:cover;height:min(62vh,560px);width:auto}.ck-video-stage.square video{aspect-ratio:1;object-fit:cover;width:min(100%,520px)}.ck-video-stage.landscape video{aspect-ratio:16/9;object-fit:contain;width:100%}.ck-video-fields{display:grid;gap:14px}.ck-video-fields label{display:grid;gap:6px;font-weight:650}.ck-video-fields input,.ck-video-fields select{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--ck-line);border-radius:9px;background:var(--ck-bg);color:var(--ck-text)}.ck-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ck-video-status{min-height:24px;margin-top:12px;color:var(--ck-muted);font-size:13px}.ck-video-warning{padding:12px 14px;border:1px solid #d6b66d;border-radius:10px;background:#fff8e6;color:#624a15;font-size:13px;line-height:1.6}.ck-video-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ck-video-meta span{padding:5px 9px;border-radius:999px;background:var(--ck-raised);color:var(--ck-muted);font-size:12px}@media(max-width:850px){.ck-video-editor{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.ck-video-editor *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app-header"></div>
+<main class="container page">
+<a class="back-link" href="tools.html">← All tools</a>
+<span class="eyebrow">EDIT VIDEO</span>
+<h1>Local video editor</h1>
+<p class="lead">Import a video, choose a section and reframe it for a short-form format. This first manual editor processes the selected media in your browser and exports a WebM file when your browser supports recording.</p>
+<div class="ck-video-warning"><strong>Local processing notice:</strong> Your selected video is read by this page in your browser. This editor does not upload the video to CreatorKit. Export support depends on browser codec and recording capabilities. AI highlight detection and automatic captions are not included in this first version.</div>
+<div class="ck-video-editor" style="margin-top:20px">
+<section class="ck-video-panel">
+<h2>Preview</h2>
+<div class="ck-video-stage" id="video-stage"><video id="source-video" controls playsinline preload="metadata"></video></div>
+<div class="ck-video-meta" id="video-meta" aria-live="polite"><span>No video selected</span></div>
+<div class="ck-video-actions"><label class="btn primary" for="video-file">Choose video</label><input id="video-file" type="file" accept="video/*" hidden><button class="btn ghost" id="clear-video" type="button" disabled>Remove video</button></div>
+<p class="ck-video-status" id="video-status" role="status" aria-live="polite">Choose a video file stored on your device to begin.</p>
+</section>
+<section class="ck-video-panel">
+<h2>Edit settings</h2>
+<div class="ck-video-fields">
+<label>Start time (seconds)<input id="trim-start" type="number" min="0" step="0.1" value="0"></label>
+<label>End time (seconds)<input id="trim-end" type="number" min="0" step="0.1" value="0"></label>
+<label>Output format<select id="video-format"><option value="portrait">Vertical 9:16</option><option value="square">Square 1:1</option><option value="landscape">Landscape 16:9</option></select></label>
+<label>Overlay title (optional)<input id="video-title" type="text" maxlength="90" placeholder="Add a short title"></label>
+</div>
+<div class="ck-video-actions"><button class="btn ghost" id="preview-trim" type="button" disabled>Preview selection</button><button class="btn primary" id="export-video" type="button" disabled>Export WebM</button></div>
+<p class="ck-video-status" id="export-status" role="status" aria-live="polite">Export will become available after a video is loaded and browser support is checked.</p>
+</section>
+</div>
+</main>
+<div id="app-footer"></div>
+<script src="app.js"></script>
+<script src="assets/creatorkit-shell.js"></script>
+<script src="assets/creatorkit-video-editor.js"></script>
+</body></html>
