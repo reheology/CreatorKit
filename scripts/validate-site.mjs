@@ -15,8 +15,8 @@ function walk(dir) {
 }
 walk(root);
 
-const jsFiles = files.filter(file => /\\.(?:js|mjs|cjs)$/i.test(file));
-const htmlFiles = files.filter(file => /\\.html?$/i.test(file));
+const jsFiles = files.filter(file => /\.(?:js|mjs|cjs)$/i.test(file));
+const htmlFiles = files.filter(file => /\.html?$/i.test(file));
 const failures = [];
 
 for (const file of jsFiles) {
@@ -24,16 +24,16 @@ for (const file of jsFiles) {
     execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
     console.log('PASS JavaScript syntax:', path.relative(root, file));
   } catch (error) {
-    failures.push('JavaScript syntax failed: ' + path.relative(root, file) + '\\n' + String(error.stderr || error));
+    failures.push('JavaScript syntax failed: ' + path.relative(root, file) + '\n' + String(error.stderr || error));
   }
 }
 
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, 'utf8');
-  const refs = source.matchAll(/\\b(?:href|src)\\s*=\\s*["']([^"']+)["']/gi);
+  const refs = source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi);
   for (const match of refs) {
     const ref = match[1].trim();
-    if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#|\\?)/i.test(ref)) continue;
+    if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(ref)) continue;
     const pathname = decodeURIComponent(ref.split(/[?#]/, 1)[0]);
     if (!pathname) continue;
     const target = pathname.startsWith('/')
@@ -46,7 +46,7 @@ for (const file of htmlFiles) {
 }
 
 if (failures.length) {
-  console.error('\\nQuality checks failed:\\n' + failures.map(item => '- ' + item).join('\\n'));
+  console.error('\nQuality checks failed:\n' + failures.map(item => '- ' + item).join('\n'));
   process.exitCode = 1;
 } else {
   console.log('PASS local HTML references:', htmlFiles.length, 'HTML files checked');
