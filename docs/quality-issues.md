@@ -66,6 +66,35 @@ This is a visible issue register, not a declaration that every possible defect h
 - CRTC, CASL requirements: https://web.crtc.gc.ca/eng/internet/anti/reg.htm
 - Ontario Consumer Protection Act, 2023: https://www.ontario.ca/laws/statute/23c23 (the official page currently says it is not yet in force; do not treat it as operative law unless commencement is confirmed).
 
+## Remediation progress
+
+### CK-PERF-001 — Partial remediation applied
+- Status: Code change applied; static verification pending.
+- Changes: Shared font request reduced from eleven families to the three families actually offered in Appearance Settings (DM Sans, Inter and Manrope). Duplicate Google Fonts links were removed from the Privacy and Contact pages.
+- Additional accuracy change: Privacy notice now identifies Google Fonts as an external font provider and explains the connection metadata that may be disclosed.
+- Verification still required: Confirm rendered typography, inspect live network requests, verify no other page-specific font requests remain, and run browser/device checks.
+- Changed files: `assets/creatorkit-shell.css`, `privacy.html`, `contact.html`.
+
+### CK-UX-001 — Toolbox workflow colours did not fully follow appearance themes
+- Severity: Medium.
+- Status: Code change applied; visual verification pending.
+- Evidence: Workflow icon backgrounds and foregrounds used fixed green colours while the directory otherwise used theme variables.
+- Change: Replaced those fixed colours with shared surface and accent variables in `tools.html`.
+- Verification required: Compare all eight appearance themes at desktop and mobile widths.
+
+### CK-STOR-001 — Legacy app storage parsing and writes were unguarded
+- Severity: High for data reliability.
+- Status: Partial remediation applied; syntax and runtime verification pending.
+- Evidence: `app.js` parsed three localStorage arrays without try/catch and wrote directly without handling storage failures.
+- Change: Added guarded array reads, best-effort preservation of malformed raw records under a `.recovery` key, and guarded writes with a user-visible failure message. Applied to legacy content, notes and metrics storage in `app.js`.
+- Remaining scope: The workspace, planning, appearance and studio scripts have separate storage helpers and still require a unified audit, quota handling and migration tests.
+- Verification required: malformed JSON, unavailable storage, quota errors, valid legacy data and reload persistence.
+
+### CK-PRIV-001 — Placeholder privacy contact details
+- Status: Placeholder address removed from `contact.html`; verified monitored contact is still not configured.
+- Change: The page now states that contact details are not yet configured and warns visitors not to send sensitive information.
+- Release status: Remains an open launch blocker until the operator supplies and verifies a monitored contact route.
+
 ## Not yet established
 
 The following require deeper inspection or actual runtime testing and are not labelled defects yet:
