@@ -160,3 +160,11 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Changes: Added live result counts for search/filter results, Expand all and Collapse all controls, and a Recently opened section showing up to five tools. Recent tool history is stored locally under `ck-recent-tools-v1`, can be cleared by the user, and fails quietly if browser storage is unavailable. Tool cards retain the existing workflow grouping and links.
 - Accessibility: Result count uses a polite status region; controls are native buttons; recent history is hidden when empty.
 - Verification: Source compilation passed for `app.js`; static HTML ID checks found no duplicate IDs and confirmed all new control IDs exist. Browser interaction, keyboard behaviour, mobile layout and persistence still require testing. A new GitHub Actions run for this latest commit has not yet been confirmed.
+
+
+### CK-CI-003 — Update GitHub Actions runtimes
+- Status: Updated in development branch; first run pending.
+- Location: `.github/workflows/quality-checks.yml`.
+- Change: Updated `actions/checkout` and `actions/setup-node` from v4 to v7. Their official repositories identify v7 as the current major and document Node.js 24 runtime support. The validator itself is configured to run on Node.js 22, which is sufficient for this dependency-free script.
+- Rationale: Address the Node.js 20 deprecation warning from the earlier workflow run. See the official [checkout release documentation](https://github.com/actions/checkout) and [setup-node documentation](https://github.com/actions/setup-node).
+- Verification: Awaiting a successful Actions run on the updated workflow.
