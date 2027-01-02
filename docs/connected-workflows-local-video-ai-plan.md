@@ -1,6 +1,6 @@
 # CreatorKit Connected Workflows and Local Video AI Plan
 
-Status: product and technical plan. This document does not claim that local AI video editing is implemented.
+Status: manual local editor foundation implemented on the development branch; AI-assisted features and comprehensive export/browser verification remain incomplete. See `video-editor.html` and `assets/creatorkit-video-editor.js` for the current implementation.
 
 ## Product direction
 
