@@ -114,10 +114,10 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 
 ### CK-CI-001 — Automated baseline checks added
 - Severity: Medium.
-- Status: Workflow and validator committed; execution not yet confirmed.
+- Status: First full GitHub Actions run passed.
 - Location: `.github/workflows/quality-checks.yml`, `scripts/validate-site.mjs`.
 - Change: Added a dependency-free Node.js check for JavaScript syntax and local HTML `href`/`src` references, wired to GitHub Actions on development-branch pushes and pull requests to `main`.
-- Verification: The workflow run lookup returned no run for the validator-fix commit. Do not treat CI as passing until GitHub reports a completed successful run.
+- Verification: GitHub Actions run [#8](https://github.com/reheology/CreatorKit/actions/runs/53281586034) completed successfully. The JavaScript syntax and local HTML reference validation step passed.
 
 
 ### CK-DATA-001 — User-controlled local backup and restore added
@@ -127,3 +127,11 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Change: Added a user-initiated JSON export of `ck-` localStorage entries and a validated restore flow. Import is limited to 5 MB and 100 keys, accepts only CreatorKit-prefixed keys and string values, replaces matching keys only, asks for confirmation, and attempts to roll back if a storage write fails. Other browser storage keys are left unchanged.
 - Privacy: Updated the privacy notice to explain the local download, restore behaviour and sensitivity of backup files.
 - Verification required: Test export contents, invalid files, maximum-size handling, restore, rollback, reload persistence and data compatibility across current browsers. Do not mark verified until those tests pass.
+
+
+### CK-OPS-001 — Temporary unintended file commit on main
+- Severity: Low; deployment exposure not established.
+- Status: File removed from main; deployment status unknown.
+- Evidence: During backup implementation, the first create-file call omitted the development-branch argument and created `assets/creatorkit-backup.js` on `main` (commit [fa6def3](https://github.com/reheology/CreatorKit/commit/fa6def314de5adc5484211bcd34377b2f6c85993)). The file was immediately deleted from `main` in [6330677](https://github.com/reheology/CreatorKit/commit/6330677a092a60c128f1648d8c147fcd91de0a11). A subsequent repository fetch confirmed the file is absent from the current `main` tree. The file had no references from production pages, but whether Cloudflare Pages briefly deployed the transient commit has not been established.
+- Resolution: The backup utility was recreated on `creatorkit-3-block-2` (commit [63af84a](https://github.com/reheology/CreatorKit/commit/63af84a1e22e3c52f58e33cbcf00184f6425c02c)). No further writes were made to `main`.
+- Follow-up: Check Cloudflare Pages deployment history before any release. Continue to pass the branch explicitly on every GitHub write and verify the target branch after each change.
