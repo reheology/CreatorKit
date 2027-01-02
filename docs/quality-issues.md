@@ -244,3 +244,13 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Status: Research and architecture direction documented; implementation outstanding.
 - Evidence: WebCodecs supports low-level encoding/decoding but is not universally available and does not itself demux or mux media containers. FFmpeg.wasm runs locally but has performance and memory constraints.
 - Proposed direction: capability-detect WebCodecs, use a compatible demux/mux layer, run processing in workers, lazy-load any WASM fallback, and provide clear unsupported-browser/large-file fallbacks. Do not load large processing dependencies until users request export.
+
+
+### CK-STUDIO-003 — First usable audio and clip-inspector controls
+- Severity: High.
+- Status: Implemented in source; real-browser verification pending.
+- Location: `video-editor.html`, `assets/creatorkit-video-editor.js`.
+- Change: Added a local audio-file input, track volume, remove-audio control, visible audio and text lanes, selected-clip trim application, selected-clip removal, and timeline clip widths proportional to clip duration. The editor captures the audio element stream into the WebM export when the browser exposes `captureStream()`; the soundtrack is sought to the cumulative edited-sequence offset for each kept video segment.
+- Limitations: One soundtrack file is supported, not multiple independently positioned audio clips. Text lane is a visual representation of the title and subtitle overlays; it is not yet a draggable text-layer compositor. Source video is still one file, so separate video assets cannot yet be layered or mixed.
+- Verification: JavaScript compilation passed. Static checks confirm the required controls, unique HTML IDs, audio capture hookup, audio seek/play calls, and cleanup path. Real audio sync, browser codec behaviour, trim accuracy and export playback are not yet verified.
+- Risk: Browser implementations differ in media element capture and audio codec support. If audio capture is unavailable, the current UI should report a clear limitation rather than imply the soundtrack was included. Add runtime capability messaging and test on Chrome, Edge and Firefox before release.
