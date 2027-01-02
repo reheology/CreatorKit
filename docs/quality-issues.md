@@ -229,3 +229,18 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Change: Added an ordered keep-section list, add/remove section controls, sequential preview and export that skips gaps, transcript-to-subtitle cue generation, SRT download and burned-in subtitles during WebM export.
 - Limitation: Subtitle generation formats a user-provided transcript. Automatic speech recognition and word-level AI timing are not included. Generated cue timings are evenly distributed across the selected output duration and may need manual adjustment in a future version.
 - Verification: JavaScript source compilation and editor control presence checks passed. Real media export, audio continuity, cut accuracy, subtitle timing and codec compatibility have not yet been browser-tested.
+
+
+### CK-STUDIO-001 — Video editor lacked an editing timeline and clip operations
+- Severity: High.
+- Status: First timeline milestone implemented; browser verification pending.
+- Change: Added a visual video timeline with a video track, clip selection, split-at-playhead, drag-to-reorder, undo and redo. Existing section-based export and transcript-to-SRT/subtitle overlay workflow remain available.
+- Scope boundary: Audio and text lanes are visual placeholders only. There is not yet a functional multi-track audio/text compositor, independent media clips, transitions, effects, frame-accurate trim handles, automatic speech recognition, or a robust muxing pipeline.
+- Verification: JavaScript compilation passed in the development environment. HTML style-tag balance and timeline control presence checked. GitHub Actions result and real browser tests still need confirmation.
+- Risk: Current MediaRecorder-based export is real-time capture and codec-dependent. It is not equivalent to deterministic offline rendering. Test output audio, cuts, dropped frames, and memory use before promoting the feature.
+
+### CK-STUDIO-002 — Browser media pipeline needs a scalable rendering architecture
+- Severity: High.
+- Status: Research and architecture direction documented; implementation outstanding.
+- Evidence: WebCodecs supports low-level encoding/decoding but is not universally available and does not itself demux or mux media containers. FFmpeg.wasm runs locally but has performance and memory constraints.
+- Proposed direction: capability-detect WebCodecs, use a compatible demux/mux layer, run processing in workers, lazy-load any WASM fallback, and provide clear unsupported-browser/large-file fallbacks. Do not load large processing dependencies until users request export.
