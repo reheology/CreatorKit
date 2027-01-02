@@ -196,3 +196,13 @@ Do not remove a finding because a code change was made. Change it to Fixed only 
 - Change: Removed the late eleven-family import. The single remaining top-level import requests only DM Sans, Inter and Manrope.
 - Verification: Repository source confirms exactly one `@import url(` remains in the shared stylesheet. Browser rendering and network inspection have not yet been performed.
 - Commit: `16adbba823cec3aa992a44121f48a29cef9af891`.
+
+
+### CK-VIDEO-002 — Manual local editor foundation added; AI editing remains incomplete
+- Severity: Medium; planned feature incomplete.
+- Status: Manual editing MVP committed; real-browser and codec verification pending.
+- Location: `video-editor.html`, `assets/creatorkit-video-editor.js`, and `app.js` tool registry.
+- Change: Added user-selected local video import, metadata display, trim-range controls, portrait/square/landscape canvas reframing, optional title overlay, preview selection and browser MediaRecorder WebM export when supported. Added the editor to the Edit Video workflow.
+- Privacy boundary: The implementation uses a local object URL and browser media APIs; no CreatorKit upload endpoint is called by this code. This is a source-level observation, not an independently network-tested privacy guarantee.
+- Limitations: AI highlight detection, automatic captions, timeline tracks, robust muxing fallback, progress/cancel polish and broad codec compatibility are not implemented. Export may fail on unsupported browsers or source codecs.
+- Verification: Source and local references require a fresh automated workflow run. Real file import, audio preservation, trim accuracy, crop quality, export playback, cleanup and network traffic have not yet been tested in browsers.
